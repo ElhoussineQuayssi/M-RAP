@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Vinyl Record Icon with Street Art Style -->
+  <defs>
+    <radialGradient id="vinylGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#000000;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#333333;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="labelGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF0080;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00FFFF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Vinyl record body -->
+  <circle cx="24" cy="24" r="20" fill="url(#vinylGradient)" stroke="#666" stroke-width="2"/>
+
+  <!-- Center label -->
+  <circle cx="24" cy="24" r="6" fill="url(#labelGradient)"/>
+
+  <!-- Record grooves -->
+  <circle cx="24" cy="24" r="18" fill="none" stroke="#555" stroke-width="0.5" opacity="0.7"/>
+  <circle cx="24" cy="24" r="16" fill="none" stroke="#555" stroke-width="0.5" opacity="0.5"/>
+  <circle cx="24" cy="24" r="14" fill="none" stroke="#555" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Graffiti elements -->
+  <path d="M8 8 L12 4 L16 8 L12 12 Z" fill="#FF0080" opacity="0.8"/>
+  <path d="M32 40 L36 36 L40 40 L36 44 Z" fill="#00FFFF" opacity="0.8"/>
+  <circle cx="8" cy="40" r="3" fill="#FFFF00" opacity="0.6"/>
+  <circle cx="40" cy="8" r="2" fill="#D32F2F" opacity="0.7"/>
+</svg>

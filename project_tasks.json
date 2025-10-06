@@ -1,0 +1,410 @@
+{
+  "project": {
+    "name": "M-RAP UNITY",
+    "description": "A mobile app dedicated to the Moroccan rap scene, serving as a central hub for fans, artists, and critics to discover music, discuss culture, and empower artists.",
+    "vision": "Become the definitive digital hub for the vibrant Moroccan rap scene.",
+    "goals": [
+      "Establish product-market fit with 10,000 MAU in 6 months",
+      "Achieve 100 self-serve artist profiles",
+      "Generate 50+ community posts per week",
+      "Maintain 20% Week 4 user retention",
+      "Ensure smooth app performance with <2s load times",
+      "Achieve 99.9% API uptime"
+    ],
+    "target_audience": [
+      "Hardcore Fan (Fatima, 24): Seeks new music, participates in discussions",
+      "Aspiring Rapper (Amine, 19): Shares music, builds fanbase",
+      "Critic/Blogger (Youssef, 28): Finds release info, gauges community reaction",
+      "Community Moderator (Amina, 26): Manages discussions, ensures positive environment",
+      "Music Producer (Karim, 32): Discovers talent, collaborates on tracks",
+      "Event Organizer (Leila, 25): Hosts freestyle challenges, promotes local rap events",
+      "Cultural Enthusiast (Omar, 35): Explores Moroccan rap history, supports local artists",
+      "International Fan (Sara, 22): Discovers Moroccan rap globally, learns about culture"
+    ],
+    "mvp_scope": {
+      "in_scope": [
+        "User authentication",
+        "Artist & track screens",
+        "Basic community forum",
+        "User profiles",
+        "Search",
+        "Homepage with curated sections",
+        "Spotify integration for music playback and user playlists",
+        "Events: freestyle challenges, beefs (clashes) with voting",
+        "Lyrics notepad for saving and editing lyrics",
+        "Vocals upload and playback in events",
+        "Mobile app for iOS and Android"
+      ],
+      "out_of_scope": [
+        "Live streaming",
+        "Ticketing/merchandise",
+        "Direct messaging",
+        "Beat marketplace",
+        "Advanced analytics",
+        "Web platform"
+      ]
+    },
+    "tech_stack": {
+      "mobile": "React Native with Expo",
+      "database": "Supabase (Postgres)",
+      "auth": "Supabase Auth",
+      "edge_compute": "Cloudflare Workers",
+      "storage": "Cloudflare R2",
+      "cache": "Upstash Redis",
+      "queue": "Upstash QStash",
+      "search": "MeiliSearch (self-hosted)",
+      "music": "Spotify API",
+      "ci_cd": "GitHub Actions",
+      "email": "MailerSend",
+      "monitoring": "Sentry",
+      "analytics": "Plausible (self-hosted)",
+      "payments": "Stripe"
+    },
+    "timeline": "12 weeks MVP launch",
+    "budget": "Near-zero infrastructure cost using freemium tiers, ~$7/mo initially"
+  },
+  "phases": [
+    {
+      "phase": "Modularization",
+      "description": "Break down the project into modular components, define architecture, data model, and API design.",
+      "stages": [
+        {
+          "stage": "Architecture Design",
+          "description": "Design the overall system architecture and technology choices.",
+          "mini_tasks": [
+            {
+              "title": "Define System Architecture",
+              "description": "Create a high-level diagram showing components: React Native mobile app, Cloudflare Workers, Supabase, MeiliSearch, third-party services.",
+              "dependencies": [],
+              "expected_output": "architecture.mmd diagram file"
+            },
+            {
+              "title": "Select Technology Stack",
+              "description": "Choose freemium-focused stack: React Native/Expo, Supabase, Cloudflare, etc., with rationale and migration paths.",
+              "dependencies": ["Define System Architecture"],
+              "expected_output": "Tech Decision Cheat Sheet document"
+            },
+            {
+              "title": "Design Data Model",
+              "description": "Define entities: profiles, artists, albums, tracks, posts, comments, upvotes. Create ERD and SQL schema.",
+              "dependencies": [],
+              "expected_output": "erd.mmd, schema.sql files"
+            },
+            {
+              "title": "Design API Contract",
+              "description": "Define REST API endpoints for artists, tracks, feed, posts. Use OpenAPI spec.",
+              "dependencies": ["Design Data Model"],
+              "expected_output": "openapi.yaml file"
+            }
+          ]
+        },
+        {
+          "stage": "UI/UX Design",
+          "description": "Design the mobile user interface and experience, including design system and components.",
+          "mini_tasks": [
+            {
+              "title": "Create Mobile Design System",
+              "description": "Define color palette, typography, icons, components (buttons, cards, forms) optimized for mobile. Philosophy: 'Street Meets Tradition'.",
+              "dependencies": [],
+              "expected_output": "design.md document, design/tokens.json"
+            },
+            {
+              "title": "Design Mobile User Journeys",
+              "description": "Map out key user flows for mobile: Fan discovers track, Artist creates profile, Critic finds info, considering touch interactions and navigation.",
+              "dependencies": ["Create Mobile Design System"],
+              "expected_output": "Mobile wireframes and user journey diagrams"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Conception",
+      "description": "Conceive the project vision, business goals, user personas, and MVP scope.",
+      "stages": [
+        {
+          "stage": "Project Planning",
+          "description": "Define project overview, goals, KPIs, and constraints.",
+          "mini_tasks": [
+            {
+              "title": "Write Executive Summary",
+              "description": "Summarize vision, business goals, KPIs, target audience, MVP scope, tech decisions, budget.",
+              "dependencies": [],
+              "expected_output": "Executive Summary document"
+            },
+            {
+              "title": "Define Project Scope",
+              "description": "Detail in-scope and out-of-scope features, constraints (12 weeks, freemium stack, team size).",
+              "dependencies": ["Write Executive Summary"],
+              "expected_output": "Full Project Specification document"
+            },
+            {
+              "title": "Identify Risks and Mitigations",
+              "description": "List potential risks (e.g., low adoption, vendor lock-in) with probabilities, impacts, and mitigation strategies.",
+              "dependencies": ["Define Project Scope"],
+              "expected_output": "Risks & Mitigations document"
+            },
+            {
+              "title": "Estimate Budget",
+              "description": "Provide cost estimates for small/bootstrapped, mid-scale, enterprise scenarios.",
+              "dependencies": ["Define Project Scope"],
+              "expected_output": "Budget Estimate document"
+            }
+          ]
+        },
+        {
+          "stage": "Team and Process Setup",
+          "description": "Define team roles, communication, and project management.",
+          "mini_tasks": [
+            {
+              "title": "Define Team Structure",
+              "description": "Outline stakeholders, RACI matrix, team size (4 engineers, 1 designer, 1 QA).",
+              "dependencies": [],
+              "expected_output": "Team and RACI details in spec"
+            },
+            {
+              "title": "Setup Communication Cadence",
+              "description": "Define daily standups, sprint reviews, stakeholder updates via Slack/Discord.",
+              "dependencies": ["Define Team Structure"],
+              "expected_output": "Communication plan"
+            },
+            {
+              "title": "Initialize Project Management",
+              "description": "Setup GitHub repo, branches, project board (Jira/Linear/GitHub Projects).",
+              "dependencies": [],
+              "expected_output": "GitHub repository and project board"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Development",
+      "description": "Build the MVP features across frontend, backend, and community components.",
+      "stages": [
+        {
+          "stage": "Foundation Setup",
+          "description": "Setup infrastructure, scaffolding, and basic CI/CD for mobile app.",
+          "mini_tasks": [
+            {
+              "title": "Initialize Cloud Projects",
+              "description": "Create projects in Supabase, Cloudflare. Setup local dev with Docker Compose for backend services.",
+              "dependencies": ["Initialize Project Management"],
+              "expected_output": "Configured cloud projects and local dev environment"
+            },
+            {
+              "title": "Scaffold Mobile Application",
+              "description": "Run npx create-expo-app with TypeScript. Setup folder structure for React Native mobile app.",
+              "dependencies": ["Initialize Cloud Projects"],
+              "expected_output": "src/mobile/ directories"
+            },
+            {
+              "title": "Implement Design Tokens",
+              "description": "Translate design tokens into React Native styles and theme configuration.",
+              "dependencies": ["Scaffold Mobile Application"],
+              "expected_output": "theme.js, global styles for mobile"
+            },
+            {
+              "title": "Setup CI/CD Pipeline",
+              "description": "Create GitHub Actions workflow for linting, tests, builds on PRs, including EAS build for mobile.",
+              "dependencies": ["Scaffold Mobile Application"],
+              "expected_output": "ci.yml file"
+            }
+          ]
+        },
+        {
+          "stage": "Backend Development",
+          "description": "Implement database schema, RLS policies, and API endpoints.",
+          "mini_tasks": [
+            {
+              "title": "Implement Database Schema",
+              "description": "Apply SQL migrations for profiles, artists, albums, tracks, posts, comments, upvotes.",
+              "dependencies": ["Initialize Cloud Projects"],
+              "expected_output": "Database tables with RLS policies"
+            },
+            {
+              "title": "Setup Authentication",
+              "description": "Configure Supabase Auth, user profile triggers, and session management.",
+              "dependencies": ["Implement Database Schema"],
+              "expected_output": "User signup/login/logout, profile creation"
+            },
+            {
+              "title": "Build API Endpoints",
+              "description": "Create Cloudflare Workers for /artists/{id}, /feed, /posts, /tracks, etc.",
+              "dependencies": ["Implement Database Schema"],
+              "expected_output": "API handlers in src/backend/"
+            },
+            {
+              "title": "Integrate Search",
+              "description": "Setup MeiliSearch, sync data via triggers, build search endpoint.",
+              "dependencies": ["Build API Endpoints"],
+              "expected_output": "Full-text search functionality"
+            }
+          ]
+        },
+        {
+          "stage": "Mobile Development",
+          "description": "Build UI components, screens, and integrate with backend.",
+          "mini_tasks": [
+            {
+              "title": "Develop UI Components",
+              "description": "Create reusable components: Button, Card, Input, Header, Footer optimized for mobile.",
+              "dependencies": ["Implement Design Tokens"],
+              "expected_output": "src/mobile/components/"
+            },
+            {
+              "title": "Build Core Screens",
+              "description": "Implement Homepage, Artist Profile, Track Screen, User Profile with navigation.",
+              "dependencies": ["Develop UI Components"],
+              "expected_output": "src/mobile/screens/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Testing",
+      "description": "Conduct thorough testing, QA, and performance validation for mobile app.",
+      "stages": [
+        {
+          "stage": "Unit and Integration Testing",
+          "description": "Write and run tests for components, APIs, and integrations.",
+          "mini_tasks": [
+            {
+              "title": "Write Unit Tests",
+              "description": "Test individual functions, components, and API handlers. Aim for 80% coverage using Jest.",
+              "dependencies": ["Development"],
+              "expected_output": "Test files with passing unit tests"
+            },
+            {
+              "title": "Run Integration Tests",
+              "description": "Test API endpoints, database interactions, and mobile-backend integration.",
+              "dependencies": ["Write Unit Tests"],
+              "expected_output": "Passing integration tests"
+            }
+          ]
+        },
+        {
+          "stage": "End-to-End Testing",
+          "description": "Test full user journeys and critical paths on mobile devices.",
+          "mini_tasks": [
+            {
+              "title": "Conduct E2E Tests",
+              "description": "Automate tests for signup, view artist, create post, search using Detox or Appium.",
+              "dependencies": ["Run Integration Tests"],
+              "expected_output": "E2E test suite with 90% API test coverage"
+            },
+            {
+              "title": "Perform QA Sign-off",
+              "description": "Manual testing on iOS and Android devices, bug fixes, and final approval.",
+              "dependencies": ["Conduct E2E Tests"],
+              "expected_output": "QA report and sign-off"
+            }
+          ]
+        },
+        {
+          "stage": "Performance and Security Testing",
+          "description": "Validate NFRs: performance, security, accessibility for mobile.",
+          "mini_tasks": [
+            {
+              "title": "Test Performance",
+              "description": "Measure app load times <2s, API P95 <200ms, smooth animations on devices.",
+              "dependencies": ["Conduct E2E Tests"],
+              "expected_output": "Performance report"
+            },
+            {
+              "title": "Audit Security",
+              "description": "Check OWASP Mobile Top 10, RLS policies, encryption. Conduct internal audit.",
+              "dependencies": ["Test Performance"],
+              "expected_output": "Security audit report"
+            },
+            {
+              "title": "Validate Accessibility",
+              "description": "Ensure WCAG 2.1 AA compliance for mobile using tools like Accessibility Scanner.",
+              "dependencies": ["Audit Security"],
+              "expected_output": "Accessibility report"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Deployment",
+      "description": "Launch the MVP mobile app, monitor, and handle post-launch activities.",
+      "stages": [
+        {
+          "stage": "Pre-Launch Preparation",
+          "description": "Finalize environment, data seeding, and checklists for mobile.",
+          "mini_tasks": [
+            {
+              "title": "Setup Production Environment",
+              "description": "Configure production projects with env vars, secrets, and backups for backend services.",
+              "dependencies": ["Testing"],
+              "expected_output": "Production-ready backend environment"
+            },
+            {
+              "title": "Seed Initial Data",
+              "description": "Populate database with sample artists, tracks, admin users.",
+              "dependencies": ["Setup Production Environment"],
+              "expected_output": "Seeded production database"
+            },
+            {
+              "title": "Execute Launch Checklist",
+              "description": "Complete pre-launch items: code freeze, security audit, performance baseline for mobile.",
+              "dependencies": ["Seed Initial Data"],
+              "expected_output": "Completed launch checklist"
+            }
+          ]
+        },
+        {
+          "stage": "Launch Execution",
+          "description": "Build and submit mobile app to stores and go live.",
+          "mini_tasks": [
+            {
+              "title": "Build and Deploy Mobile App",
+              "description": "Use EAS Build to generate iOS and Android binaries, submit to App Store and Google Play.",
+              "dependencies": ["Execute Launch Checklist"],
+              "expected_output": "Approved app in app stores"
+            },
+            {
+              "title": "Conduct Smoke Testing",
+              "description": "Manually verify critical journeys on iOS and Android: signup, login, view artist, create post.",
+              "dependencies": ["Build and Deploy Mobile App"],
+              "expected_output": "Smoke test report"
+            },
+            {
+              "title": "Announce Launch",
+              "description": "Announce app launch on social media and community channels.",
+              "dependencies": ["Conduct Smoke Testing"],
+              "expected_output": "Publicly available mobile app"
+            }
+          ]
+        },
+        {
+          "stage": "Post-Launch Monitoring",
+          "description": "Monitor app health, triage issues, and conduct retrospective.",
+          "mini_tasks": [
+            {
+              "title": "Monitor System Health",
+              "description": "Watch dashboards (Sentry, Supabase, app store analytics) for 48 hours post-launch.",
+              "dependencies": ["Announce Launch"],
+              "expected_output": "Monitoring logs and alerts"
+            },
+            {
+              "title": "Triage User Feedback",
+              "description": "Collect and address bug reports and feedback from app stores and channels.",
+              "dependencies": ["Monitor System Health"],
+              "expected_output": "Resolved issues and feedback log"
+            },
+            {
+              "title": "Hold Launch Retrospective",
+              "description": "Team meeting to discuss successes, issues, and lessons learned.",
+              "dependencies": ["Triage User Feedback"],
+              "expected_output": "Retrospective report and action items"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

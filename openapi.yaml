@@ -1,0 +1,1331 @@
+1openapi: 3.0.0
+info:
+  title: M-RAP UNITY API
+  version: 1.0.0
+  description: API for the M-RAP UNITY mobile app.
+servers:
+ 1111111111 - url: https://your-worker.your-domain.workers.dev/api/v1
+    description: Production Server
+
+paths:
+  /auth/signup:
+    post:
+      summary: User Signup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+                - username
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+                username:
+                  type: string
+      responses:
+        '201':
+          description: User created successfully.
+        '400':
+          description: Invalid input.
+
+  /auth/login:
+    post:
+      summary: User Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login successful, returns JWT token.
+        '401':
+          description: Invalid credentials.
+
+  /auth/logout:
+    post:
+      summary: User Logout
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Logout successful.
+
+  /auth/reset-password:
+    post:
+      summary: Request Password Reset
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        '200':
+          description: Reset email sent.
+
+  /users/profile:
+    get:
+      summary: Get User Profile
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User profile data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+    put:
+      summary: Update User Profile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfileUpdate'
+      responses:
+        '200':
+          description: Profile updated.
+
+  /artists:
+    get:
+      summary: Get Artists List
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of artists.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Artist'
+    post:
+      summary: Create Artist Profile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArtistCreate'
+      responses:
+        '201':
+          description: Artist created.
+
+  /artists/{artistId}:
+    get:
+      summary: Get Artist Details
+      parameters:
+        - name: artistId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Artist details with albums and tracks.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArtistDetail'
+    put:
+      summary: Update Artist Profile
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: artistId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArtistUpdate'
+      responses:
+        '200':
+          description: Artist updated.
+
+  /tracks:
+    get:
+      summary: Get Tracks List
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of tracks.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Track'
+    post:
+      summary: Create Track
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TrackCreate'
+      responses:
+        '201':
+          description: Track created.
+
+  /tracks/{trackId}:
+    get:
+      summary: Get Track Details
+      parameters:
+        - name: trackId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Track details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrackDetail'
+    put:
+      summary: Update Track
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: trackId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TrackUpdate'
+      responses:
+        '200':
+          description: Track updated.
+
+  /albums:
+    get:
+      summary: Get Albums List
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of albums.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Album'
+
+  /albums/{albumId}:
+    get:
+      summary: Get Album Details
+      parameters:
+        - name: albumId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Album details with tracks.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlbumDetail'
+
+  /feed:
+    get:
+      summary: Get Community Feed
+      parameters:
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [hot, new]
+            default: hot
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of posts.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+
+  /posts:
+    post:
+      summary: Create a Post
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostCreate'
+      responses:
+        '201':
+          description: Post created.
+
+  /posts/{postId}:
+    get:
+      summary: Get Post Details
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Post details with comments.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostDetail'
+    put:
+      summary: Update Post
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostUpdate'
+      responses:
+        '200':
+          description: Post updated.
+    delete:
+      summary: Delete Post
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Post deleted.
+
+  /posts/{postId}/comments:
+    get:
+      summary: Get Comments for Post
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of comments.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+    post:
+      summary: Create Comment
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentCreate'
+      responses:
+        '201':
+          description: Comment created.
+
+  /comments/{commentId}:
+    put:
+      summary: Update Comment
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: commentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentUpdate'
+      responses:
+        '200':
+          description: Comment updated.
+    delete:
+      summary: Delete Comment
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: commentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Comment deleted.
+
+  /upvotes:
+    post:
+      summary: Upvote Post or Comment
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - targetId
+                - targetType
+              properties:
+                targetId:
+                  type: string
+                  format: uuid
+                targetType:
+                  type: string
+                  enum: [post, comment]
+      responses:
+        '201':
+          description: Upvote added.
+    delete:
+      summary: Remove Upvote
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: targetId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: targetType
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [post, comment]
+      responses:
+        '204':
+          description: Upvote removed.
+
+  /search:
+    get:
+      summary: Search Artists and Tracks
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [artists, tracks, all]
+            default: all
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Search results.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  artists:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Artist'
+                  tracks:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Track'
+
+  /playlists:
+    get:
+      summary: Get User Playlists
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of playlists.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Playlist'
+    post:
+      summary: Create Playlist
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlaylistCreate'
+      responses:
+        '201':
+          description: Playlist created.
+
+  /playlists/{playlistId}:
+    get:
+      summary: Get Playlist Details
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: playlistId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Playlist details with tracks.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaylistDetail'
+    put:
+      summary: Update Playlist
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: playlistId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlaylistUpdate'
+      responses:
+        '200':
+          description: Playlist updated.
+    delete:
+      summary: Delete Playlist
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: playlistId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Playlist deleted.
+
+  /events:
+    get:
+      summary: Get Events List
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [freestyle, beef, all]
+            default: all
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of events.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+    post:
+      summary: Create Event
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventCreate'
+      responses:
+        '201':
+          description: Event created.
+
+  /events/{eventId}:
+    get:
+      summary: Get Event Details
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Event details with participants and votes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetail'
+
+  /events/{eventId}/join:
+    post:
+      summary: Join Event
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Joined event.
+
+  /events/{eventId}/vote:
+    post:
+      summary: Vote in Event
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - participantId
+              properties:
+                participantId:
+                  type: string
+                  format: uuid
+      responses:
+        '201':
+          description: Vote cast.
+
+  /lyrics:
+    get:
+      summary: Get User Lyrics
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of lyrics.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Lyric'
+    post:
+      summary: Create Lyric
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LyricCreate'
+      responses:
+        '201':
+          description: Lyric created.
+
+  /lyrics/{lyricId}:
+    put:
+      summary: Update Lyric
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: lyricId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LyricUpdate'
+      responses:
+        '200':
+          description: Lyric updated.
+    delete:
+      summary: Delete Lyric
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: lyricId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Lyric deleted.
+
+  /vocals:
+    post:
+      summary: Upload Vocal
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VocalCreate'
+      responses:
+        '201':
+          description: Vocal uploaded.
+
+  /vocals/{vocalId}:
+    get:
+      summary: Get Vocal Details
+      parameters:
+        - name: vocalId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Vocal details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vocal'
+    delete:
+      summary: Delete Vocal
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: vocalId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Vocal deleted.
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        avatar_url:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    UserProfileUpdate:
+      type: object
+      properties:
+        username:
+          type: string
+        avatar_url:
+          type: string
+
+    Artist:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        bio:
+          type: string
+        image_url:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    ArtistDetail:
+      allOf:
+        - $ref: '#/components/schemas/Artist'
+        - type: object
+          properties:
+            albums:
+              type: array
+              items:
+                $ref: '#/components/schemas/Album'
+            topTracks:
+              type: array
+              items:
+                $ref: '#/components/schemas/Track'
+
+    ArtistCreate:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        bio:
+          type: string
+        image_url:
+          type: string
+
+    ArtistUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        bio:
+          type: string
+        image_url:
+          type: string
+
+    Track:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        embed_url:
+          type: string
+        stream_count:
+          type: integer
+        artist_id:
+          type: string
+          format: uuid
+        album_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+
+    TrackDetail:
+      allOf:
+        - $ref: '#/components/schemas/Track'
+        - type: object
+          properties:
+            artist:
+              $ref: '#/components/schemas/Artist'
+            album:
+              $ref: '#/components/schemas/Album'
+
+    TrackCreate:
+      type: object
+      required:
+        - title
+        - artist_id
+      properties:
+        title:
+          type: string
+        embed_url:
+          type: string
+        album_id:
+          type: string
+          format: uuid
+        artist_id:
+          type: string
+          format: uuid
+
+    TrackUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        embed_url:
+          type: string
+
+    Album:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        release_year:
+          type: integer
+        cover_art_url:
+          type: string
+        artist_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+
+    AlbumDetail:
+      allOf:
+        - $ref: '#/components/schemas/Album'
+        - type: object
+          properties:
+            artist:
+              $ref: '#/components/schemas/Artist'
+            tracks:
+              type: array
+              items:
+                $ref: '#/components/schemas/Track'
+
+    Post:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        content:
+          type: string
+        author:
+          $ref: '#/components/schemas/UserProfile'
+        created_at:
+          type: string
+          format: date-time
+        comment_count:
+          type: integer
+        upvote_count:
+          type: integer
+
+    PostDetail:
+      allOf:
+        - $ref: '#/components/schemas/Post'
+        - type: object
+          properties:
+            comments:
+              type: array
+              items:
+                $ref: '#/components/schemas/Comment'
+
+    PostCreate:
+      type: object
+      required:
+        - title
+        - content
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+
+    PostUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+
+    Comment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        content:
+          type: string
+        author:
+          $ref: '#/components/schemas/UserProfile'
+        created_at:
+          type: string
+          format: date-time
+        upvote_count:
+          type: integer
+
+    CommentCreate:
+      type: object
+      required:
+        - content
+      properties:
+        content:
+          type: string
+
+    CommentUpdate:
+      type: object
+      required:
+        - content
+      properties:
+        content:
+          type: string
+
+    Playlist:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        user_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+
+    PlaylistDetail:
+      allOf:
+        - $ref: '#/components/schemas/Playlist'
+        - type: object
+          properties:
+            tracks:
+              type: array
+              items:
+                $ref: '#/components/schemas/Track'
+
+    PlaylistCreate:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+
+    PlaylistUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+
+    Event:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+          enum: [freestyle, beef]
+        creator_id:
+          type: string
+          format: uuid
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+
+    EventDetail:
+      allOf:
+        - $ref: '#/components/schemas/Event'
+        - type: object
+          properties:
+            participants:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserProfile'
+            votes:
+              type: array
+              items:
+                type: object
+                properties:
+                  voter:
+                    $ref: '#/components/schemas/UserProfile'
+                  participant:
+                    $ref: '#/components/schemas/UserProfile'
+
+    EventCreate:
+      type: object
+      required:
+        - title
+        - type
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+          enum: [freestyle, beef]
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+
+    Lyric:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        content:
+          type: string
+        user_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    LyricCreate:
+      type: object
+      required:
+        - title
+        - content
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+
+    LyricUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+
+    Vocal:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        file_url:
+          type: string
+        uploader_id:
+          type: string
+          format: uuid
+        event_id:
+          type: string
+          format: uuid
+        uploaded_at:
+          type: string
+          format: date-time
+
+    VocalCreate:
+      type: object
+      required:
+        - title
+        - file_url
+        - event_id
+      properties:
+        title:
+          type: string
+        file_url:
+          type: string
+        event_id:
+          type: string
+          format: uuid

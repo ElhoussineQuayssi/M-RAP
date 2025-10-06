@@ -1,0 +1,20 @@
+name = "mrap-unity-api"
+main = "src/index.js"
+compatibility_date = "2023-10-16"
+
+[vars]
+SUPABASE_URL = "your-supabase-url"
+SUPABASE_ANON_KEY = "your-supabase-anon-key"
+SUPABASE_SERVICE_ROLE_KEY = "your-supabase-service-role-key"
+SPOTIFY_CLIENT_ID = "your-spotify-client-id"
+SPOTIFY_CLIENT_SECRET = "your-spotify-client-secret"
+MEILISEARCH_HOST = "your-meilisearch-host"
+MEILISEARCH_API_KEY = "your-meilisearch-api-key"
+
+# For local development
+[env.local]
+vars = { ENVIRONMENT = "development" }
+
+# For production
+[env.production]
+vars = { ENVIRONMENT = "production" }

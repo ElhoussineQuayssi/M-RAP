@@ -1,0 +1,15 @@
+erDiagram
+    PROFILE ||--o{ POST : creates
+    PROFILE ||--o{ COMMENT : writes
+    PROFILE ||--o{ UPVOTE : makes
+    PROFILE ||--o{ PLAYLIST : owns
+    PROFILE ||--o{ EVENT : organizes
+    PROFILE ||--o{ VOTE : participates
+    PROFILE ||--o{ LYRICS_NOTEPAD : writes
+    PROFILE ||--o{ VOCAL : uploads
+    ARTIST ||--o{ ALBUM : produces
+    ALBUM ||--o{ TRACK : contains
+    POST ||--o{ COMMENT : has
+    POST ||--o{ UPVOTE : receives
+    EVENT ||--o{ VOTE : includes
+    PLAYLIST ||--o{ TRACK : includes

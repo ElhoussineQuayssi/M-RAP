@@ -1,0 +1,38 @@
+graph TD
+    subgraph Application Mobile
+        App[Application Mobile React Native avec Expo]
+    end
+
+    subgraph Backend
+        API[Cloudflare Workers - Calcul en périphérie]
+        DB[Supabase - Base de données Postgres & Authentification]
+        Search[MeiliSearch - Recherche en texte intégral (auto-hébergé)]
+    end
+
+    subgraph Services Tiers
+        Storage[Cloudflare R2 - Stockage]
+        Cache[Upstash Redis - Cache]
+        Queue[Upstash QStash - File d'attente]
+        Music[Spotify API - Lecture de musique et playlists]
+        Email[MailerSend - Email]
+        Monitoring[Sentry - Surveillance]
+        Analytics[Plausible - Analytique (auto-hébergé)]
+        Payments[Stripe - Paiements]
+    end
+
+    subgraph Outils de Développement
+        CI_CD[GitHub Actions - CI/CD]
+    end
+
+    App --> API
+    API --> DB
+    API --> Search
+    API --> Storage
+    API --> Cache
+    API --> Queue
+    API --> Email
+    API --> Monitoring
+    API --> Analytics
+    API --> Payments
+    CI_CD --> App
+    CI_CD --> API

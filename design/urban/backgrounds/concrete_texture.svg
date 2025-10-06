@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Concrete Texture Pattern -->
+  <defs>
+    <pattern id="concrete" patternUnits="userSpaceOnUse" width="20" height="20">
+      <rect width="20" height="20" fill="#F5F5F5"/>
+      <path d="M0 5 L20 5 M0 10 L20 10 M0 15 L20 15" stroke="#E0E0E0" stroke-width="0.5" opacity="0.3"/>
+      <path d="M5 0 L5 20 M10 0 L10 20 M15 0 L15 20" stroke="#E0E0E0" stroke-width="0.5" opacity="0.3"/>
+      <circle cx="3" cy="3" r="0.5" fill="#D0D0D0" opacity="0.4"/>
+      <circle cx="17" cy="7" r="0.3" fill="#D0D0D0" opacity="0.4"/>
+      <circle cx="7" cy="17" r="0.4" fill="#D0D0D0" opacity="0.4"/>
+      <circle cx="13" cy="13" r="0.2" fill="#D0D0D0" opacity="0.4"/>
+    </pattern>
+    <filter id="roughPaper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence baseFrequency="0.04" numOctaves="5" result="noise" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/>
+    </filter>
+  </defs>
+
+  <!-- Main concrete background -->
+  <rect width="200" height="200" fill="url(#concrete)" filter="url(#roughPaper)"/>
+
+  <!-- Additional texture overlay -->
+  <rect width="200" height="200" fill="#FAFAFA" opacity="0.1" filter="url(#roughPaper)"/>
+</svg>
